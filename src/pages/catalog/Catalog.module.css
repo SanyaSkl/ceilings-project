@@ -14,14 +14,13 @@
     background: var(--card-bg, #514f4f);
     border: 2px solid #9e9e9e;
     border-radius: 15px;
-    width: 330px;
+    width: 100%; /* БЫЛО: 330px */
+    max-width: 350px; /* Ограничиваем максимальную ширину */
     padding: 20px;
     position: relative;
-
     display: flex;
     flex-direction: column;
     align-items: center;
-
     transition: all 0.2s;
 }
 
@@ -65,4 +64,14 @@
     display: flex;
     justify-content: center;
     margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+    .catalogHeader {
+        font-size: 1.5rem;
+        margin: 20px 0;
+    }
+    .cardsWrap {
+        padding: 0 15px;
+    }
 }

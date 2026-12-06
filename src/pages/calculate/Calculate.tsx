@@ -4,7 +4,8 @@ import {
     AreaSelector,
     CalculatorHeader,
     ChandeliersSelector,
-    LampsSelector, TotalPricePanel,
+    LampsSelector,
+    TotalPricePanel,
     TypeSelector,
     useCalculator
 } from "@/features/calculator";
@@ -36,7 +37,7 @@ export const Calculate = () => {
     } = useCalculator()
 
     return (
-        <Container maxWidth="md" sx={{py: 4}}>
+        <Container maxWidth="md" sx={{py: 4, px: {xs: 2, sm: 3}}}>
             <CalculatorHeader basePrice={constants.BASE_PRICE}/>
 
             <AreaSelector value={square} onChange={setSquare}/>

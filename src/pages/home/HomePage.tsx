@@ -1,8 +1,9 @@
-import content from "../../../public/images/contentImg.jpg";
 import s from "./HomePage.module.css"
 
 
 export const HomePage = () => {
+    const content = "/images/contentImg.jpg";
+
     return (
         <div>
             <div className={s.container}>
@@ -11,10 +12,9 @@ export const HomePage = () => {
                     <h1>
                         Закажите Натяжные Потолки<br/>
                         в Старом осколе<br/>
-                        от 450р/м2<br/>
+                        от 550р/м2<br/>
                         замер бесплатный!!!<br/>
-                        +7980 - 321 - 55 - 41<br/>
-                        +7904 - 535 - 60 - 60
+                        +7980 - 321 - 55 - 41
                     </h1>
                 </div>
             </div>
