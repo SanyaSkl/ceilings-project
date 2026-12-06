@@ -1,102 +1,47 @@
-import { Box, Container, Grid, Typography, Link, Divider, Stack } from "@mui/material"
-import { Link as RouterLink } from "react-router-dom"
+import {Link as RouterLink} from "react-router-dom"
 import PhoneIcon from "@mui/icons-material/Phone"
-import { Path } from "@/app/routing"
+import {Path} from "@/app/routing"
+import s from "./Footer.module.css"
 
 export const Footer = () => {
     const currentYear = new Date().getFullYear()
 
     return (
-        <Box
-            component="footer"
-            sx={{
-                bgcolor: "var(--footer-bg)",
-                color: "var(--footer-text)",
-                py: 4,
-                mt: "auto", // Прижимает футер к низу страницы
-            }}
-        >
-            <Container maxWidth="lg">
-                <Grid container spacing={4} justifyContent="space-between">
-                    {/* Блок 1: О компании */}
-                    <Grid item xs={12} md={4}>
-                        <Typography variant="h6" fontWeight="bold" gutterBottom>
-                            НАТЯЖНЫЕ ПОТОЛКИ
-                        </Typography>
-                        <Typography variant="body2">
+        <footer className={s.footer}>
+            <div className={s.container}>
+                <div className={s.grid}>
+
+                    <div className={s.companyCol}>
+                        <div className={s.title}>НАТЯЖНЫЕ ПОТОЛКИ</div>
+                        <p className={s.text}>
                             Качественные натяжные потолки в Старом Осколе.
-                            Замер бесплатно, монтаж от 270 р/м².
-                        </Typography>
-                    </Grid>
+                            Замер бесплатно, монтаж от 550 р/м².
+                        </p>
+                    </div>
 
-                    {/* Блок 2: Навигация */}
-                    <Grid item xs={12} sm={6} md={3}>
-                        <Typography variant="h6" fontWeight="bold" gutterBottom>
-                            Навигация
-                        </Typography>
-                        <Stack spacing={1}>
-                            <Link
-                                component={RouterLink}
-                                to={Path.Catalog}
-                                color="inherit"
-                                underline="hover"
-                                sx={{ "&:hover": { color: "var(--footer-link-hover)" } }}
-                            >
-                                Каталог
-                            </Link>
-                            <Link
-                                component={RouterLink}
-                                to={Path.Calculate}
-                                color="inherit"
-                                underline="hover"
-                                sx={{ "&:hover": { color: "var(--footer-link-hover)" } }}
-                            >
-                                Калькулятор
-                            </Link>
-                            <Link
-                                component={RouterLink}
-                                to={Path.OrderPage}
-                                color="inherit"
-                                underline="hover"
-                                sx={{ "&:hover": { color: "var(--footer-link-hover)" } }}
-                            >
-                                Оставить заявку
-                            </Link>
-                        </Stack>
-                    </Grid>
+                    <div>
+                        <div className={s.title}>Навигация</div>
+                        <RouterLink to={Path.Catalog} className={s.link}>Каталог</RouterLink>
+                        <RouterLink to={Path.Calculate} className={s.link}>Калькулятор</RouterLink>
+                        <RouterLink to={Path.OrderPage} className={s.link}>Оставить заявку</RouterLink>
+                    </div>
 
-                    {/* Блок 3: Контакты */}
-                    <Grid item xs={12} sm={6} md={4}>
-                        <Typography variant="h6" fontWeight="bold" gutterBottom>
-                            Контакты
-                        </Typography>
-                        <Stack spacing={1.5}>
-                            <Stack direction="row" spacing={1} alignItems="center">
-                                <PhoneIcon fontSize="small" />
-                                <Link href="tel:+79803215541" color="inherit" underline="none">
-                                    +7 980 321-55-41
-                                </Link>
-                            </Stack>
-                            <Stack direction="row" spacing={1} alignItems="center">
-                                <PhoneIcon fontSize="small" />
-                                <Link href="tel:+79045356060" color="inherit" underline="none">
-                                    +7 904 535-60-60
-                                </Link>
-                            </Stack>
-                            <Typography variant="body2" sx={{ mt: 1 }}>
-                                Ежедневно с 09:00 до 20:00
-                            </Typography>
-                        </Stack>
-                    </Grid>
-                </Grid>
+                    <div>
+                        <div className={s.title}>Контакты</div>
+                        <a href="tel:+79803215541" className={s.contactRow}
+                           style={{color: "inherit", textDecoration: "none"}}>
+                            <PhoneIcon className={s.phoneIcon}/> +7 980 321-55-41
+                        </a>
+                    </div>
 
-                <Divider sx={{ my: 3, borderColor: "var(--footer-divider)" }} />
+                </div>
 
-                {/* Копирайт */}
-                <Typography variant="body2" align="center">
+                <hr className={s.divider}/>
+
+                <div className={s.copyright}>
                     © {currentYear} Натяжные потолки. Все права защищены.
-                </Typography>
-            </Container>
-        </Box>
+                </div>
+            </div>
+        </footer>
     )
 }

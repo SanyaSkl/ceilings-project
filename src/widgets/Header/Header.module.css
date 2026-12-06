@@ -1,22 +1,40 @@
 .logo {
-    width: 60px;
-    height: 60px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
 .header {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     background-color: var(--header-bg, #2b9bbf);
-    height: 70px;
-    padding: 0 20px;
+    min-height: 56px;
+    padding: 6px 16px;
+    gap: 10px;
 }
 
 .textHeader {
     font-weight: 700;
     text-transform: uppercase;
     color: var(--header-text, #950505);
-    margin: 150px;
     flex-grow: 1;
-    text-align: left;
+    text-align: center;
+    margin: 0;
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+    .textHeader {
+        order: 3;
+        width: 100%;
+        font-size: 1rem;
+        margin-top: 4px;
+    }
+    .header {
+        padding: 8px 12px;
+    }
 }

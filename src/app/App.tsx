@@ -27,7 +27,7 @@ export const App = () => {
                 <Navbar />
                 {status === "loading" && <LinearProgress />}
 
-                <Box component="main" sx={{ flex: 1 }}>
+                <Box component="main" sx={{ flex: 1, pb: 4  }}>
                     <Routing />
                 </Box>
 
