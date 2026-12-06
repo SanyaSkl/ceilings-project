@@ -1,46 +1,91 @@
 .nav {
-    height: 50px;
+    min-height: 50px;
     background-color: var(--navbar-bg);
     display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    align-content: stretch;
-    padding-right: 15px;
+    padding: 8px 20px;
+    gap: 15px;
 }
 
-.navMenu {
+.desktopMenu {
     display: flex;
-    flex-direction: row;
-    justify-content: flex-end;
     align-items: center;
-    margin-right: 25px;
+    gap: 10px;
+}
+
+.desktopMenu a {
     text-decoration: none;
-    color: var(--navbar-link);
-}
-
-.navMenu:visited {
-    color: var(--navbar-link-visited);
-}
-
-.navMenu:hover {
-    color: var(--navbar-link-hover);
-}
-
-.number {
-    margin-left: 50px;
-    font-weight: 600;
-    color: var(--navbar-number);
 }
 
 .tagline {
     font-weight: 700;
     text-transform: uppercase;
     color: var(--navbar-tagline);
+    margin: 0;
+    font-size: 1rem;
+}
+
+.number {
+    font-weight: 600;
+    color: var(--navbar-number);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.9rem;
 }
 
 .phoneImg {
-    width: 20px;
-    height: 20px;
+    width: 15px;
+    height: 15px;
+}
+
+.burgerButton {
+    display: none !important;
+    color: var(--navbar-number) !important;
+}
+
+.mobileDrawer {
+    width: 250px;
+    padding: 20px;
+    height: 100%;
+    background-color: var(--bg-paper) !important;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.mobileDrawerLinks {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.mobileDrawerLinks a {
+    text-decoration: none;
+    font-size: 1.2rem;
+    color: var(--navbar-number);
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    .tagline {
+        display: none;
+    }
+    .desktopMenu {
+        display: none;
+    }
+    .burgerButton {
+        display: inline-flex !important;
+    }
+    .nav {
+        padding: 8px 12px;
+    }
+}
+
+@media (max-width: 600px) {
+    .number {
+        display: none;
+    }
 }
