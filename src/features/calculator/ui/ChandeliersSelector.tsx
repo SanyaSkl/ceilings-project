@@ -44,7 +44,7 @@ export const ChandeliersSelector = ({count, onCountChange, typeValue, onTypeChan
                     <Grid item>
                         <TextField
                             type="number"
-                            value={count}
+                            value={count === 0 ? "" : count}
                             onChange={(e) => onCountChange(Number(e.target.value))}
                             size="small"
                             sx={{width: 100}}

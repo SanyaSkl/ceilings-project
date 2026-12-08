@@ -67,7 +67,7 @@ export const AdditionalOptions = ({
                             <Grid item>
                                 <TextField
                                     type="number"
-                                    value={porcelainTiles}
+                                    value={porcelainTiles === 0 ? "" : porcelainTiles}
                                     onChange={(e) => setPorcelainTiles(Number(e.target.value))}
                                     size="small"
                                     sx={{width: 100}}

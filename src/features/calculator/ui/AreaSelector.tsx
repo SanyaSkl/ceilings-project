@@ -34,7 +34,7 @@ export const AreaSelector = ({ value, onChange }: Props) => {
                 <Grid item>
                     <TextField
                         type="number"
-                        value={value}
+                        value={value === 0 ? "" : value}
                         onChange={handleInput}
                         size="small"
                         sx={{ width: 100 }}
