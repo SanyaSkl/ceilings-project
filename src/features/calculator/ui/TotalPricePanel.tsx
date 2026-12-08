@@ -14,13 +14,14 @@ export const TotalPricePanel = ({ total, onReset }: Props) => {
             elevation={6}
             sx={{
                 position: "sticky",
-                bottom: 16,
+                bottom: { xs: 8, sm: 16 },
                 mt: 4,
-                p: 2,
+                p: { xs: 1.5, sm: 2 },
                 bgcolor: "primary.main",
                 color: "white",
                 borderRadius: 3,
                 display: "flex",
+                flexDirection: { xs: "column", sm: "row" },
                 justifyContent: "space-between",
                 alignItems: "center",
             }}
