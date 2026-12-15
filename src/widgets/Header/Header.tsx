@@ -1,20 +1,17 @@
 import s from "./Header.module.css"
-import {NavLink} from "react-router-dom";
-import {changeThemeModeAC, selectThemeMode} from "@/app/store/app-slice.ts";
-import {useDispatch} from "react-redux";
-import {Switch} from "@mui/material";
-import {useAppSelector} from "@/shared/hooks";
-
-
+import {NavLink} from "react-router-dom"
+import {changeThemeModeAC, selectThemeMode} from "@/app/store/app-slice.ts"
+import {Switch} from "@mui/material"
+import {useAppDispatch, useAppSelector} from "@/shared/hooks"
 
 export const Header = () => {
-    const themeMode = useAppSelector(selectThemeMode);
-    const dispatch = useDispatch();
+    const themeMode = useAppSelector(selectThemeMode)
+    const dispatch = useAppDispatch()
 
     const logo = "/images/logo.jpg"
 
     const changeMode = () => {
-        dispatch(changeThemeModeAC({themeMode: themeMode === "light" ? "dark" : "light"}));
+        dispatch(changeThemeModeAC({themeMode: themeMode === "light" ? "dark" : "light"}))
     }
 
     return (

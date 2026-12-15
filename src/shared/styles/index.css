@@ -49,6 +49,38 @@
     --footer-divider: rgba(255, 255, 255, 0.1);
 }
 
+.skeleton-shimmer {
+    display: block;
+    background: linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.06) 25%,
+            rgba(0, 0, 0, 0.15) 37%,
+            rgba(0, 0, 0, 0.06) 63%
+    );
+    background-size: 400% 100%;
+    animation: skeleton-shimmer 1.4s ease infinite;
+    border-radius: 4px;
+}
+
+[data-theme="dark"] .skeleton-shimmer {
+    background: linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.06) 25%,
+            rgba(255, 255, 255, 0.14) 37%,
+            rgba(255, 255, 255, 0.06) 63%
+    );
+    background-size: 400% 100%;
+}
+
+@keyframes skeleton-shimmer {
+    0% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0 50%;
+    }
+}
+
 body {
     margin: 0;
     font-family: 'Roboto', sans-serif;
