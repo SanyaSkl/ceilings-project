@@ -1,12 +1,12 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit"
+import {createSlice, PayloadAction} from "@reduxjs/toolkit"
 
 const loadFromLS = (): string[] => {
-    const data = localStorage.getItem("favorites")
-    return data ? JSON.parse(data) : []
-}
-
-const saveToLS = (data: string[]) => {
-    localStorage.setItem("favorites", JSON.stringify(data))
+    try {
+        const data = localStorage.getItem("favorites")
+        return data ? JSON.parse(data) : []
+    } catch {
+        return []
+    }
 }
 
 type FavoritesState = {
@@ -29,11 +29,9 @@ const slice = createSlice({
             } else {
                 state.ids.push(id)
             }
-
-            saveToLS(state.ids)
         },
     },
 })
 
-export const { toggleFavorite } = slice.actions
+export const {toggleFavorite} = slice.actions
 export const favoritesReducer = slice.reducer
